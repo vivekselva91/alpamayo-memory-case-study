@@ -71,4 +71,4 @@ python benchmark/memory_check.py --recipes recipes-fix        # with the fix: PA
 
 ## About this work
 
-I used AI assistance to investigate, write the code and draft this document. This is an independent project. It is not affiliated with or endorsed by NVIDIA.
+This is an independent project. It is not affiliated with or endorsed by NVIDIA.

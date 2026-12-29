@@ -1,0 +1,10 @@
+av
+huggingface_hub
+matplotlib
+numpy
+pandas
+physical_ai_av
+psutil
+pyarrow
+scipy
+torch

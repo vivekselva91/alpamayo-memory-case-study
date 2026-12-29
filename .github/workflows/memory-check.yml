@@ -1,0 +1,27 @@
+name: memory-check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vivekselva91/alpamayo-recipes
+          ref: fix/35-bound-zip-cache
+          path: recipes-fix
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r benchmark/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Check that the fix stays within the memory budget
+        run: python benchmark/memory_check.py --recipes recipes-fix

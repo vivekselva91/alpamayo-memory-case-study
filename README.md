@@ -65,6 +65,14 @@ python benchmark/memory_check.py --recipes alpamayo-recipes   # current code: FA
 python benchmark/memory_check.py --recipes recipes-fix        # with the fix: PASS
 ```
 
+## Data-loader ablation
+
+[`benchmark/worker_ablation.py`](benchmark/worker_ablation.py) adds one data-loader setting at a time, using real worker processes. By the third pass over the data, memory reached about 4.3 GB with the current defaults and 1.9 GB with the fix. Going from 2 to 8 workers also raised memory about 3x with both caches off, and the fix does not change that. See the [full results](results/worker_ablation.md).
+
+```bash
+python benchmark/worker_ablation.py --upstream alpamayo-recipes --fix recipes-fix
+```
+
 ## Related contribution
 
 [Issue #7](https://github.com/NVlabs/alpamayo-coc-autolabeler/issues/7) in NVIDIA's CoC Autolabeler: a reproducible report that keyframe selection silently reuses old results when settings change.
